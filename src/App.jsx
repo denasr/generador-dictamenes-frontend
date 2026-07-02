@@ -83,8 +83,8 @@ export default function App() {
       alumno: '',
       proyecto: '',
       fecha: new Date().toISOString().split('T')[0],
-      nombre_tutor: 'Rafael Dena Salazar',
-      nombre_lector: 'Rafael Dena Salazar',
+      nombre_tutor: '',
+      nombre_lector: '',
       tipo: 'ambos'
     })
     setError('')
