@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0e1116;
+        --ink: #f4efe6;
+        --accent: #ff6b3d;
+        --font-display: "DejaVu Sans", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root {
+        position: relative; width: 100%; height: 100%;
+        font-family: var(--font-display);
+      }
+      #bar {
+        position: absolute; left: 240px; top: 560px;
+        width: 1440px; height: 12px; background: var(--accent);
+        transform-origin: left center;
+      }
+      #title {
+        position: absolute; left: 240px; top: 360px;
+        color: var(--ink); font-size: 150px; font-weight: 700; letter-spacing: -0.04em;
+      }
+      #sub {
+        position: absolute; left: 240px; top: 620px;
+        color: var(--ink); opacity: 0.75; font-size: 56px; font-weight: 400;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+      <div id="bar" class="clip" data-start="0" data-duration="6" data-track-index="0"></div>
+      <h1 id="title" class="clip" data-start="0" data-duration="6" data-track-index="1">Hola, HyperFrames</h1>
+      <p id="sub" class="clip" data-start="0" data-duration="6" data-track-index="2">Prueba de render · 6 segundos</p>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, 0.2);
+      tl.fromTo("#title", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8, ease: "power4.out" }, 0.6);
+      tl.fromTo("#sub", { opacity: 0, y: 30 }, { opacity: 0.75, y: 0, duration: 0.7, ease: "power3.out" }, 1.1);
+      tl.to("#title", { x: 40, duration: 4, ease: "none" }, 1.4);
+      tl.to(["#title", "#sub", "#bar"], { opacity: 0, duration: 0.6, ease: "power2.in" }, 5.3);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
