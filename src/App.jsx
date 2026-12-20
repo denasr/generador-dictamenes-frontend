@@ -58,7 +58,8 @@ export default function App() {
       }
 
       const data = await res.json()
-      const alumnoSlug = form.alumno.replace(/\s+/g, '_')
+      // Sin acentos: algunos navegadores descartan el nombre del archivo si lleva caracteres no ASCII
+      const alumnoSlug = form.alumno.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_')
 
       if (data.tutor) {
         downloadBlob(hexToBlob(data.tutor), `Dictamen_TUTOR_${alumnoSlug}.docx`)
@@ -70,7 +71,7 @@ export default function App() {
       }
 
       const count = (data.tutor ? 1 : 0) + (data.lector ? 1 : 0)
-      setSuccess(`✅ ${count} dictamen${count > 1 ? 'es' : ''} generado${count > 1 ? 's' : ''} correctamente.`)
+      setSuccess(`✅ ${count} ${count > 1 ? 'dictámenes generados' : 'dictamen generado'} correctamente.`)
     } catch (e) {
       setError(e.message || 'Error al generar los dictámenes.')
     } finally {
@@ -232,7 +233,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: '24px 16px',
+    padding: '24px clamp(8px, 3vw, 16px)',
     fontFamily: "'Segoe UI', Arial, sans-serif"
   },
   card: {
@@ -245,10 +246,10 @@ const styles = {
   },
   header: {
     background: 'linear-gradient(135deg, #1a3a5c, #2d6a9f)',
-    padding: '28px 32px',
+    padding: 'clamp(20px, 6vw, 28px) clamp(16px, 6vw, 32px)',
     display: 'flex',
     alignItems: 'center',
-    gap: 20
+    gap: 'clamp(12px, 4vw, 20px)'
   },
   logo: {
     background: '#fff',
@@ -275,7 +276,7 @@ const styles = {
     fontSize: 13
   },
   form: {
-    padding: '32px'
+    padding: 'clamp(20px, 6vw, 32px) clamp(16px, 6vw, 32px)'
   },
   field: {
     marginBottom: 22
@@ -295,7 +296,7 @@ const styles = {
     padding: '11px 14px',
     border: '2px solid #d1d9e6',
     borderRadius: 8,
-    fontSize: 15,
+    fontSize: 16, // 16px o más evita el zoom automático de iOS al enfocar
     color: '#2d3748',
     outline: 'none',
     boxSizing: 'border-box',
@@ -362,7 +363,7 @@ const styles = {
   },
   footer: {
     borderTop: '1px solid #e2e8f0',
-    padding: '16px 32px',
+    padding: '16px clamp(16px, 6vw, 32px)',
     textAlign: 'center',
     color: '#718096',
     fontSize: 12
